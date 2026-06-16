@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TemporalCostInsights.Core",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TemporalCostInsights.Sample", "TemporalCostInsights.Sample\TemporalCostInsights.Sample.csproj", "{75BA9573-F104-4D7D-B8EB-6CFD61D988A3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TemporalCostInsights.Tests", "TemporalCostInsights.Tests\TemporalCostInsights.Tests.csproj", "{C4076422-E98C-43CB-AAEB-A973D9888393}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{75BA9573-F104-4D7D-B8EB-6CFD61D988A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{75BA9573-F104-4D7D-B8EB-6CFD61D988A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{75BA9573-F104-4D7D-B8EB-6CFD61D988A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4076422-E98C-43CB-AAEB-A973D9888393}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4076422-E98C-43CB-AAEB-A973D9888393}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4076422-E98C-43CB-AAEB-A973D9888393}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4076422-E98C-43CB-AAEB-A973D9888393}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

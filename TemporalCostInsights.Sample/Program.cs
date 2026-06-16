@@ -1,15 +1,19 @@
-﻿using Temporalio.Client;
+using Temporalio.Client;
 using Temporalio.Worker;
+using TemporalCostInsights.Core;
 using TemporalCostInsights.Sample;
 
 class Program
 {
     static async Task Main()
     {
-        // Connect to Temporal server
-        var client = await TemporalClient.ConnectAsync(new("localhost:7233"));
+        var plugin = new CostInsightsPlugin();
 
-        // Graceful shutdown
+        var client = await TemporalClient.ConnectAsync(new("localhost:7233")
+        {
+            Interceptors = new[] { plugin },
+        });
+
         using var tokenSource = new CancellationTokenSource();
         Console.CancelKeyPress += (_, eventArgs) =>
         {
@@ -17,7 +21,6 @@ class Program
             eventArgs.Cancel = true;
         };
 
-        // Create worker
         using var worker = new TemporalWorker(
             client,
             new TemporalWorkerOptions("cost-insights-taskqueue")
@@ -25,6 +28,7 @@ class Program
                 .AddWorkflow<SampleWorkflow>());
 
         Console.WriteLine("Worker running...");
+        var metricsPrinter = PrintMetricsAsync(plugin.MetricsStore, tokenSource.Token);
 
         try
         {
@@ -33,6 +37,37 @@ class Program
         catch (OperationCanceledException)
         {
             Console.WriteLine("Worker stopped");
+        }
+        finally
+        {
+            tokenSource.Cancel();
+            await metricsPrinter;
+        }
+    }
+
+    private static async Task PrintMetricsAsync(MetricsStore store, CancellationToken cancellationToken)
+    {
+        try
+        {
+            while (!cancellationToken.IsCancellationRequested)
+            {
+                await Task.Delay(TimeSpan.FromSeconds(10), cancellationToken);
+                var topWorkflows = store.GetTopWorkflowsByEstimatedCost(count: 5);
+
+                if (topWorkflows.Count == 0)
+                {
+                    continue;
+                }
+
+                Console.WriteLine("Cost insight snapshot:");
+                foreach (var workflow in topWorkflows)
+                {
+                    Console.WriteLine($"  {workflow}");
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
         }
     }
 }
