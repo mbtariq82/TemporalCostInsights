@@ -8,15 +8,6 @@ A lightweight interceptor plugin for the Temporal .NET SDK that provides visibil
 - Signal and query traffic
 - Workflow load hotspots
 
-## Why This Exists
-
-Temporal gives durability and reliability out of the box, but cost and load drivers can still be hard to see from application code:
-
-- Cost per workflow is opaque
-- Retry amplification is hard to detect
-- Activity-level attribution is scattered across workflow and worker behavior
-
-TemporalCostInsights adds in-process execution intelligence on top of existing Temporal deployments.
 
 ## Features
 
